@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cullen J. Barker | Portfolio</title>
+<!-- TODO [META_DESC]: Replace meta description with final portfolio summary -->
 <meta name="description" content="Portfolio of Cullen J. Barker, Unreal Engine 5 Technical Artist and Gameplay Programmer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,6 +214,7 @@
 </head>
 <body>
 
+<!-- TODO [HERO_SECTION]: Review name, role, bio, and buttons if needed -->
 <header>
   <h1>Cullen J. Barker</h1>
   <p class="role">Unreal Engine 5 Technical Artist / Gameplay Programmer</p>
@@ -227,13 +229,15 @@
   <section id="projects">
     <h2>Projects</h2>
 
-    <!-- PROJECT 1: copy this whole <article> block to add more projects -->
+    <!-- TODO [P1_ROOT]: Project 1 - Data-Driven Foliage Interaction System -->
     <article class="project">
+      <!-- TODO [P1_HEAD]: Project 1 title and tagline -->
       <div class="project-head">
         <h3>Data-Driven Foliage Interaction System</h3>
         <p class="tagline">Showcase: Workflow for adding brand new foliage to the system</p>
       </div>
 
+      <!-- TODO [P1_TAGS]: Project 1 tags -->
       <ul class="tags">
         <li>Unreal Engine 5.8</li>
         <li>Blueprints</li>
@@ -243,6 +247,7 @@
         <li>Performance Profiling</li>
       </ul>
 
+      <!-- TODO [P1_VIDEO]: Project 1 YouTube embed link -->
       <iframe
         src="https://www.youtube.com/embed/HpIoyt-vLzs"
         title="Dynamic Foliage Interaction: Workflow Showcase (Unreal Engine 5.8)"
@@ -252,70 +257,90 @@
         loading="lazy">
       </iframe>
 
+      <!-- TODO [P1_OVERVIEW_TEXT]: Project 1 main summary paragraph -->
       <p>I created a Foliage Interaction system for my game about collecting plants. I made this system because I needed a scalable way to interact with lots of different plants, place them conveniently in levels, and change settings per-plant without negatively impacting performance. All settings reside in a single Data Table.</p>
 
+      <!-- TODO [P1_GALLERY]: Project 1 gallery images -->
       <div class="gallery">
+        <!-- TODO [P1_IMG_1]: Replace or verify DataTableEntry.jpg -->
         <img src="assets/DataTableEntry.jpg" alt="Project One screenshot 1" loading="lazy">
+        <!-- TODO [P1_IMG_2]: Replace placeholder project-one-2.jpg -->
         <img src="assets/project-one-2.jpg" alt="Project One screenshot 2" loading="lazy">
+        <!-- TODO [P1_IMG_3]: Replace placeholder project-one-3.jpg -->
         <img src="assets/project-one-3.jpg" alt="Project One screenshot 3" loading="lazy">
       </div>
 
       <div class="sub">
+        <!-- TODO [P1_PERF]: Project 1 Performance & Profiling dropdown -->
         <details>
           <summary>Performance &amp; Profiling</summary>
           <div class="project-body">
             <div class="compare">
               <figure>
-                <figcaption>Before</figcaption>
-                <img src="assets/project-one-perf-before.jpg" alt="Project One profiling: before" loading="lazy">
+                <figcaption>Before (0 Instances)</figcaption>
+                <!-- TODO [P1_PERF_BEFORE_IMG]: Verify standalone_0instances.jpg in assets/ -->
+                <img src="assets/standalone_0instances.jpg" alt="Standalone benchmark with 0 foliage instances running at 8.87 ms frame time" loading="lazy">
               </figure>
               <figure>
-                <figcaption>After</figcaption>
-                <img src="assets/project-one-perf-after.jpg" alt="Project One profiling: after" loading="lazy">
+                <figcaption>After (21,000 Instances)</figcaption>
+                <!-- TODO [P1_PERF_AFTER_IMG]: Verify standalone_21000instances.jpg in assets/ -->
+                <img src="assets/standalone_21000instances.jpg" alt="Standalone benchmark with 21,000 foliage instances running at 9.80 ms frame time" loading="lazy">
               </figure>
             </div>
-            <p>Placeholder: describe what the profiling images show, which tool you used (for example Unreal Insights or stat unit), what you measured, and the result.</p>
+            <!-- TODO [P1_PERF_TEXT]: Review or expand standalone 21,000 instance benchmark summary -->
+            <p>Measured in Standalone mode comparing a 0-instance baseline (8.87 ms frame time, 514 draw calls, 5.14 ms Game thread) against 21,000 interactable foliage instances (9.80 ms frame time, 536 draw calls, 4.93 ms Game thread). Adding 21,000 instances costs +0.93 ms of total frame time and only +22 draw calls with zero per-frame CPU Game thread overhead.</p>
           </div>
         </details>
+        <!-- TODO [P1_HOW]: Project 1 How? dropdown -->
         <details>
           <summary>How?</summary>
           <div class="project-body">
+            <!-- TODO [P1_HOW_TEXT]: Project 1 How? text -->
             <p>The system primarily works through a data table. The primary key is the static mesh of the foliage instance,
               since the foliage asset isn't exposed to blueprints via line trace hit results.
               On BeginPlay, the managing actor loops through the entire data table once and maps the static mesh to the corresponding row in the data table.
               When the player interacts with a plant instance, the resulting search from that line trace is an O(1) map lookup.
               From there, the logic simply reads from the relevant data table entries for that row.</p>
+            <!-- TODO [P1_HOW_IMG]: Replace or verify DatabaseToMap.jpg -->
             <img src="assets/DatabaseToMap.jpg" alt="Project One: how it works" loading="lazy">
           </div>
         </details>
+        <!-- TODO [P1_WHY]: Project 1 Why? dropdown -->
         <details>
           <summary>Why?</summary>
           <div class="project-body">
+            <!-- TODO [P1_WHY_TEXT]: Project 1 Why? text -->
             <p>I built the system to work off of the existing foliage mode in Unreal Engine because the foliage mode already has optimized mesh instancing and convenient instance placement.
             Using a data table allows all settings for all plants to be accessed via a single file, so my non-programming collaborators can make changes or add new plants entirely with different functionality
             than existing ones.</p>
+            <!-- TODO [P1_WHY_IMG]: Replace or verify DifferentFoliage.jpg -->
             <img src="assets/DifferentFoliage.jpg" alt="Project One: why it was built" loading="lazy">
           </div>
         </details>
+        <!-- TODO [P1_LEARNED]: Project 1 What I learned dropdown -->
         <details>
           <summary>What I learned:</summary>
           <div class="project-body">
+            <!-- TODO [P1_LEARNED_TEXT]: Project 1 What I learned text -->
             <p>During this project I learned a lot about Unreal's Foliage tool, data-driven programming, and the foliage actor->instancing hierarchy.
               I also encountered obstacles such as the foliage asset not being accessible, requiring the mesh to be unique. If I were to re-factor or re-create the system again, I would likely
             use the Material Instance as the primary key to the table instead of the mesh, so that reusing the same mesh for a different plant species would not require duplicating the mesh to keep the key unique between rows.</p>
+            <!-- TODO [P1_LEARNED_IMG]: Replace placeholder project-one-learned.jpg -->
             <img src="assets/project-one-learned.jpg" alt="Project One: what I learned" loading="lazy">
           </div>
         </details>
       </div>
     </article>
 
-    <!-- PROJECT 2 -->
+    <!-- TODO [P2_ROOT]: Project 2 - Multi-region master material with UV-less workflow -->
     <article class="project">
+      <!-- TODO [P2_HEAD]: Replace or finalize Project 2 title and placeholder tagline -->
       <div class="project-head">
         <h3>Multi-region master material with UV-less workflow</h3>
         <p class="tagline">One-line summary of the project</p>
       </div>
 
+      <!-- TODO [P2_TAGS]: Project 2 tags -->
       <ul class="tags">
         <li>Unreal Engine 5.8</li>
         <li>Technical Art</li>
@@ -325,6 +350,7 @@
         <li>Artist Pipeline Tooling</li>
       </ul>
 
+      <!-- TODO [P2_VIDEO]: Project 2 YouTube embed link -->
       <iframe
         src="https://www.youtube.com/embed/rYcSwpOX5E4"
         title="Multi-region master material with UV-less workflow"
@@ -334,48 +360,65 @@
         loading="lazy">
       </iframe>
 
+      <!-- TODO [P2_OVERVIEW_TEXT]: Replace placeholder Project 2 overview paragraph -->
       <p>Describe the project here: what problem it solves, your role, and the result.</p>
 
+      <!-- TODO [P2_GALLERY]: Project 2 gallery images -->
       <div class="gallery">
+        <!-- TODO [P2_IMG_1]: Replace placeholder project-two-1.jpg -->
         <img src="assets/project-two-1.jpg" alt="Project Two screenshot 1" loading="lazy">
+        <!-- TODO [P2_IMG_2]: Replace placeholder project-two-2.jpg -->
         <img src="assets/project-two-2.jpg" alt="Project Two screenshot 2" loading="lazy">
       </div>
 
       <div class="sub">
+        <!-- TODO [P2_PERF]: Project 2 Performance & Profiling dropdown -->
         <details>
           <summary>Performance &amp; Profiling</summary>
           <div class="project-body">
             <div class="compare">
               <figure>
                 <figcaption>Before</figcaption>
+                <!-- TODO [P2_PERF_BEFORE_IMG]: Replace placeholder project-two-perf-before.jpg -->
                 <img src="assets/project-two-perf-before.jpg" alt="Project Two profiling: before" loading="lazy">
               </figure>
               <figure>
                 <figcaption>After</figcaption>
+                <!-- TODO [P2_PERF_AFTER_IMG]: Replace placeholder project-two-perf-after.jpg -->
                 <img src="assets/project-two-perf-after.jpg" alt="Project Two profiling: after" loading="lazy">
               </figure>
             </div>
+            <!-- TODO [P2_PERF_TEXT]: Replace placeholder Project 2 Performance & Profiling text -->
             <p>Placeholder: describe what the profiling images show, which tool you used (for example shader complexity view or GPU Visualizer), what you measured, and the result.</p>
           </div>
         </details>
+        <!-- TODO [P2_HOW]: Project 2 How? dropdown -->
         <details>
           <summary>How?</summary>
           <div class="project-body">
+            <!-- TODO [P2_HOW_TEXT]: Replace placeholder Project 2 How? text -->
             <p>Placeholder: explain how the material works, the key technical decisions, and the tools you used.</p>
+            <!-- TODO [P2_HOW_IMG]: Replace placeholder project-two-how.jpg -->
             <img src="assets/project-two-how.jpg" alt="Project Two: how it works" loading="lazy">
           </div>
         </details>
+        <!-- TODO [P2_WHY]: Project 2 Why? dropdown -->
         <details>
           <summary>Why?</summary>
           <div class="project-body">
+            <!-- TODO [P2_WHY_TEXT]: Replace placeholder Project 2 Why? text -->
             <p>Placeholder: explain why you built it, the problem it solves, and the results it achieved.</p>
+            <!-- TODO [P2_WHY_IMG]: Replace placeholder project-two-why.jpg -->
             <img src="assets/project-two-why.jpg" alt="Project Two: why it was built" loading="lazy">
           </div>
         </details>
+        <!-- TODO [P2_LEARNED]: Project 2 What I learned dropdown -->
         <details>
           <summary>What I learned:</summary>
           <div class="project-body">
+            <!-- TODO [P2_LEARNED_TEXT]: Replace placeholder Project 2 What I learned text -->
             <p>Placeholder: explain what you learned, what went wrong, and what you would do differently next time.</p>
+            <!-- TODO [P2_LEARNED_IMG]: Replace placeholder project-two-learned.jpg -->
             <img src="assets/project-two-learned.jpg" alt="Project Two: what I learned" loading="lazy">
           </div>
         </details>
@@ -383,6 +426,7 @@
     </article>
   </section>
 
+  <!-- TODO [CONTACT_SECTION]: Contact links and resume path -->
   <section id="contact">
     <h2>Contact</h2>
     <p>Open to new roles and collaborations. The best way to reach me is by email.</p>
@@ -390,11 +434,13 @@
       <a class="btn" href="mailto:cullenbarkerwork@yahoo.com">Email me</a>
       <a class="btn" href="https://github.com/ThatWallyWalrus" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/cullen-barker-881912190/" target="_blank" rel="noopener">LinkedIn</a>
+      <!-- TODO [RESUME_LINK]: Verify assets/resume.pdf path -->
       <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
   </section>
 </main>
 
+<!-- TODO [FOOTER_SECTION]: Add footer text if desired -->
 <footer>
 
 </footer>
@@ -622,3 +668,4 @@
 
 </body>
 </html>
+```[cite: 1, 2]
