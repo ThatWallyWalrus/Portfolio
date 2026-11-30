@@ -334,10 +334,10 @@
 
     <!-- TODO [P2_ROOT]: Project 2 - Multi-region master material with UV-less workflow -->
     <article class="project">
-      <!-- TODO [P2_HEAD]: Replace or finalize Project 2 title and placeholder tagline -->
+      <!-- TODO [P2_HEAD]: Review Project 2 title and tagline -->
       <div class="project-head">
         <h3>Multi-region master material with UV-less workflow</h3>
-        <p class="tagline">One-line summary of the project</p>
+        <p class="tagline">Vertex-painted multi-region shading, local-space gradients, and per-instance feature switches without UV mapping</p>
       </div>
 
       <!-- TODO [P2_TAGS]: Project 2 tags -->
@@ -345,9 +345,9 @@
         <li>Unreal Engine 5.8</li>
         <li>Technical Art</li>
         <li>Master Materials</li>
-        <li>Shader Graph</li>
+        <li>Vertex Painting</li>
+        <li>World Position Offset</li>
         <li>UV-Less Workflow</li>
-        <li>Artist Pipeline Tooling</li>
       </ul>
 
       <!-- TODO [P2_VIDEO]: Project 2 YouTube embed link -->
@@ -360,15 +360,15 @@
         loading="lazy">
       </iframe>
 
-      <!-- TODO [P2_OVERVIEW_TEXT]: Replace placeholder Project 2 overview paragraph -->
-      <p>Describe the project here: what problem it solves, your role, and the result.</p>
+      <!-- TODO [P2_OVERVIEW_TEXT]: Project 2 main summary paragraph -->
+      <p>I built a multi-region master material for Unreal Engine 5.8 that eliminates manual UV layout and extra material slots. Artists define distinct surface regions directly through vertex painting, shape base color and World Position Offset wind weighting with local-space gradients, and toggle expensive shader features per Material Instance.</p>
 
       <!-- TODO [P2_GALLERY]: Project 2 gallery images -->
       <div class="gallery">
-        <!-- TODO [P2_IMG_1]: Replace placeholder project-two-1.jpg -->
-        <img src="assets/project-two-1.jpg" alt="Project Two screenshot 1" loading="lazy">
-        <!-- TODO [P2_IMG_2]: Replace placeholder project-two-2.jpg -->
-        <img src="assets/project-two-2.jpg" alt="Project Two screenshot 2" loading="lazy">
+        <!-- TODO [P2_IMG_1]: Replace placeholder project-two-1.jpg with multi-region showcase screenshot -->
+        <img src="assets/project-two-1.jpg" alt="Multi-region master material rendered across assets in Unreal Engine 5.8" loading="lazy">
+        <!-- TODO [P2_IMG_2]: Replace placeholder project-two-2.jpg with Material Instance switches or local-space gradient screenshot -->
+        <img src="assets/project-two-2.jpg" alt="Material Instance feature switches and local-space gradient controls" loading="lazy">
       </div>
 
       <div class="sub">
@@ -380,46 +380,46 @@
               <figure>
                 <figcaption>Before</figcaption>
                 <!-- TODO [P2_PERF_BEFORE_IMG]: Replace placeholder project-two-perf-before.jpg -->
-                <img src="assets/project-two-perf-before.jpg" alt="Project Two profiling: before" loading="lazy">
+                <img src="assets/project-two-perf-before.jpg" alt="Project Two profiling before disabling optional shader features" loading="lazy">
               </figure>
               <figure>
                 <figcaption>After</figcaption>
                 <!-- TODO [P2_PERF_AFTER_IMG]: Replace placeholder project-two-perf-after.jpg -->
-                <img src="assets/project-two-perf-after.jpg" alt="Project Two profiling: after" loading="lazy">
+                <img src="assets/project-two-perf-after.jpg" alt="Project Two profiling after toggling off unused features per instance" loading="lazy">
               </figure>
             </div>
-            <!-- TODO [P2_PERF_TEXT]: Replace placeholder Project 2 Performance & Profiling text -->
-            <p>Placeholder: describe what the profiling images show, which tool you used (for example shader complexity view or GPU Visualizer), what you measured, and the result.</p>
+            <!-- TODO [P2_PERF_TEXT]: Update with exact profiling numbers once captured -->
+            <p>Profiled using Unreal's Shader Complexity view and GPU profiling tools across Material Instances with heavy features active versus disabled. Toggling off unused features per instance keeps GPU cost focused only on assets that require full shading complexity or World Position Offset wind motion.</p>
           </div>
         </details>
         <!-- TODO [P2_HOW]: Project 2 How? dropdown -->
         <details>
           <summary>How?</summary>
           <div class="project-body">
-            <!-- TODO [P2_HOW_TEXT]: Replace placeholder Project 2 How? text -->
-            <p>Placeholder: explain how the material works, the key technical decisions, and the tools you used.</p>
-            <!-- TODO [P2_HOW_IMG]: Replace placeholder project-two-how.jpg -->
-            <img src="assets/project-two-how.jpg" alt="Project Two: how it works" loading="lazy">
+            <!-- TODO [P2_HOW_TEXT]: Project 2 How? explanation -->
+            <p>Instead of splitting meshes across multiple material slots or relying on hand-packed UVs, the master material routes different surface regions using vertex color channels. Local-space gradients drive smooth base color transitions and weight World Position Offset wind movement across the mesh, while static/parameter switches in the Material Instance editor let artists enable or disable costly features per instance.</p>
+            <!-- TODO [P2_HOW_IMG]: Replace placeholder project-two-how.jpg with material graph or node setup screenshot -->
+            <img src="assets/project-two-how.jpg" alt="Master material graph showing vertex region blending, local-space gradients, and feature switches" loading="lazy">
           </div>
         </details>
         <!-- TODO [P2_WHY]: Project 2 Why? dropdown -->
         <details>
           <summary>Why?</summary>
           <div class="project-body">
-            <!-- TODO [P2_WHY_TEXT]: Replace placeholder Project 2 Why? text -->
-            <p>Placeholder: explain why you built it, the problem it solves, and the results it achieved.</p>
-            <!-- TODO [P2_WHY_IMG]: Replace placeholder project-two-why.jpg -->
-            <img src="assets/project-two-why.jpg" alt="Project Two: why it was built" loading="lazy">
+            <!-- TODO [P2_WHY_TEXT]: Project 2 Why? explanation -->
+            <p>Managing separate material slots and UV islands for every prop or stylized asset slows down iteration and creates unnecessary setup overhead. Driving regions with vertex color, shaping gradients in local space, and exposing per-instance feature switches lets assets stay flexible and lightweight without forcing every mesh to pay for expensive effects it doesn't use.</p>
+            <!-- TODO [P2_WHY_IMG]: Replace placeholder project-two-why.jpg with workflow comparison screenshot -->
+            <img src="assets/project-two-why.jpg" alt="Comparison of UV-less vertex-painted workflow versus multi-slot material setup" loading="lazy">
           </div>
         </details>
         <!-- TODO [P2_LEARNED]: Project 2 What I learned dropdown -->
         <details>
           <summary>What I learned:</summary>
           <div class="project-body">
-            <!-- TODO [P2_LEARNED_TEXT]: Replace placeholder Project 2 What I learned text -->
-            <p>Placeholder: explain what you learned, what went wrong, and what you would do differently next time.</p>
+            <!-- TODO [P2_LEARNED_TEXT]: Project 2 What I learned explanation -->
+            <p>Building a general-purpose master material taught me how important it is to isolate expensive math behind clean Material Instance switches so baseline assets stay cheap. Pairing vertex-painted region masks with local-space gradients for color and WPO wind gave me a fast, reusable foundation that scales cleanly across varied meshes.</p>
             <!-- TODO [P2_LEARNED_IMG]: Replace placeholder project-two-learned.jpg -->
-            <img src="assets/project-two-learned.jpg" alt="Project Two: what I learned" loading="lazy">
+            <img src="assets/project-two-learned.jpg" alt="Project Two lessons learned and final material instance setup" loading="lazy">
           </div>
         </details>
       </div>
@@ -668,4 +668,3 @@
 
 </body>
 </html>
-```[cite: 1, 2]
