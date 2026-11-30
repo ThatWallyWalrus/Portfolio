@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cullen J. Barker | Portfolio</title>
-<meta name="description" content="Professional portfolio of Your Name.">
+<meta name="description" content="Portfolio of Cullen J. Barker, Unreal Engine 5 Technical Artist and Gameplay Programmer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -57,12 +57,29 @@
     transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   }
   .btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .btn:focus-visible, summary:focus-visible, .project-body img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn:focus-visible, summary:focus-visible, .project img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .btn-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.75rem; }
 
   h2 { font-size: 1.6rem; font-weight: 600; margin: 3rem 0 1.5rem; }
 
-  /* Project dropdowns */
+  /* Project cards (always visible) */
+  .project {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.75rem 1.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .project-head h3 { font-size: 1.4rem; font-weight: 600; line-height: 1.3; }
+  .project-head .tagline { font-size: 0.9rem; font-weight: 300; color: var(--muted); margin-top: 0.25rem; }
+  .project p { color: var(--muted); max-width: 640px; }
+  .project iframe { display: block; }
+
+  /* Dropdowns */
   details {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -85,7 +102,6 @@
     transition: background 0.15s ease;
   }
   summary::-webkit-details-marker { display: none; }
-  summary .tagline { font-size: 0.9rem; font-weight: 300; color: var(--muted); }
   summary::after {
     content: "";
     width: 9px; height: 9px;
@@ -102,11 +118,10 @@
   summary:hover { background: linear-gradient(135deg, var(--navy-light), var(--navy)); }
 
   .project-body { padding: 0 1.5rem 1.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-  .project-body p { color: var(--muted); max-width: 640px; }
   .tags { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; list-style: none; }
   .tags li { font-size: 0.8rem; padding: 0.25rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); color: var(--accent); }
 
-  video, .project-body img {
+  video, .project img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -117,11 +132,16 @@
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; width: 100%; }
   .gallery img { aspect-ratio: 16 / 10; object-fit: cover; }
 
-  /* Clickable thumbnails */
-  .project-body img { cursor: zoom-in; transition: border-color 0.15s ease; }
-  .project-body img:hover { border-color: var(--accent); }
+  /* Before / After comparison */
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; width: 100%; }
+  .compare figure { display: flex; flex-direction: column; gap: 0.5rem; }
+  .compare figcaption { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 
-  /* Nested How? / Why? / What I learned dropdowns */
+  /* Clickable images */
+  .project img { cursor: zoom-in; transition: border-color 0.15s ease; }
+  .project img:hover { border-color: var(--accent); }
+
+  /* Project dropdown group */
   .sub { width: 100%; display: flex; flex-direction: column; gap: 0.75rem; }
   .sub details { border-radius: 20px; margin-bottom: 0; background: rgba(0, 0, 0, 0.25); }
   .sub summary { padding: 0.9rem 1.25rem; font-size: 1rem; }
@@ -195,7 +215,7 @@
 
 <header>
   <h1>Cullen J. Barker</h1>
-  <p class="role">Unreal Engine 5 Technical Artist/Gameplay Programmer</p>
+  <p class="role">Unreal Engine 5 Technical Artist / Gameplay Programmer</p>
   <p class="bio">I create scalable gameplay systems and artist pipeline tools for Unreal Engine 5. I love creating fast and efficient art workflows that allow myself and non-programmers to iterate fast and frictionless.</p>
   <div class="btn-row">
     <a class="btn" href="#projects">View projects</a>
@@ -207,109 +227,160 @@
   <section id="projects">
     <h2>Projects</h2>
 
-    <!-- PROJECT 1: copy this whole <details> block to add more projects -->
-    <details>
-      <summary>
-        Data-Driven Foliage Interaction System
-        <span class="tagline">Showcase: Workflow for adding brand new foliage to the system</span>
-      </summary>
-      <div class="project-body">
-        <iframe
-  src="https://www.youtube.com/embed/HpIoyt-vLzs"
-  title="
-Dynamic Foliage Interaction: Workflow Showcase (Unreal Engine 5.8)"
-  style="width:100%; aspect-ratio:16/9; border:0; border-radius:18px;"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowfullscreen
-  loading="lazy">
-</iframe>
-        <p>I created a Foliage Interaction system for my game about collecting plants. I made this system because I needed a scalable way to interact with lots of different plants, place them conveniently in levels, and change settings per-plant without negatively impacting performance. All settings reside in a single Data Table.</p>
-        <div class="gallery">
-          <img src="assets/DataTableEntry.jpg" alt="Project One screenshot 1" loading="lazy">
-          <img src="assets/project-one-2.jpg" alt="Project One screenshot 2" loading="lazy">
-          <img src="assets/project-one-3.jpg" alt="Project One screenshot 3" loading="lazy">
-        </div>
-
-        <div class="sub">
-          <details>
-            <summary>How?</summary>
-            <div class="project-body">
-              <p>The system primarily works through a data table. The primary key is the static mesh of the foliage instance,
-                since the foliage asset isn't exposed to blueprints via line trace hit results.
-                On BeginPlay, the managing actor loops through the entire data table once and maps the static mesh to the corresponding row in the data table. 
-                When the player interacts with a plant instance, the resulting search from that line trace is an O(1) map lookup.
-                From there, the logic simply reads from the relevant data table entries for that row.</p>
-              <img src="assets/DatabaseToMap.jpg" alt="Project One: how it works" loading="lazy">
-            </div>
-          </details>
-          <details>
-            <summary>Why?</summary>
-            <div class="project-body">
-              <p>I built the system to work off of the existing foliage mode in Unreal Engine because the foliage mode already has optimized mesh instancing and convenient instance placement.
-              Using a data table allows all settings for all plants to be accessed via a single file, so my non-programming collaborators can make changes or add new plants entirely with different functionality
-              than existing ones.</p>
-              <img src="assets/DifferentFoliage.jpg" alt="Project One: why it was built" loading="lazy">
-            </div>
-          </details>
-          <details>
-            <summary>What I learned:</summary>
-            <div class="project-body">
-              <p>During this project I learned a lot about Unreal's Foliage tool, data-driven programming, and the foliage actor->instancing heirarchy. 
-                I also encountered obstacles such as the foliage asset not being accessible, requiring the mesh to be unique. If I were to re-factor or re-create the system again, I would likely
-              use the Material Instance as the primary key to the table instead of the mesh, so that reusing the same mesh for a different plant species would not require duplicating the mesh to keep the key unique between rows.</p>
-              <img src="assets/project-one-learned.jpg" alt="Project One: what I learned" loading="lazy">
-            </div>
-          </details>
-        </div>
+    <!-- PROJECT 1: copy this whole <article> block to add more projects -->
+    <article class="project">
+      <div class="project-head">
+        <h3>Data-Driven Foliage Interaction System</h3>
+        <p class="tagline">Showcase: Workflow for adding brand new foliage to the system</p>
       </div>
-    </details>
+
+      <ul class="tags">
+        <li>Unreal Engine 5.8</li>
+        <li>Blueprints</li>
+        <li>Data-Driven Programming</li>
+        <li>Data Tables</li>
+        <li>HISM / Instanced Foliage</li>
+        <li>Performance Profiling</li>
+      </ul>
+
+      <iframe
+        src="https://www.youtube.com/embed/HpIoyt-vLzs"
+        title="Dynamic Foliage Interaction: Workflow Showcase (Unreal Engine 5.8)"
+        style="width:100%; aspect-ratio:16/9; border:0; border-radius:18px;"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+
+      <p>I created a Foliage Interaction system for my game about collecting plants. I made this system because I needed a scalable way to interact with lots of different plants, place them conveniently in levels, and change settings per-plant without negatively impacting performance. All settings reside in a single Data Table.</p>
+
+      <div class="gallery">
+        <img src="assets/DataTableEntry.jpg" alt="Project One screenshot 1" loading="lazy">
+        <img src="assets/project-one-2.jpg" alt="Project One screenshot 2" loading="lazy">
+        <img src="assets/project-one-3.jpg" alt="Project One screenshot 3" loading="lazy">
+      </div>
+
+      <div class="sub">
+        <details>
+          <summary>Performance &amp; Profiling</summary>
+          <div class="project-body">
+            <div class="compare">
+              <figure>
+                <figcaption>Before</figcaption>
+                <img src="assets/project-one-perf-before.jpg" alt="Project One profiling: before" loading="lazy">
+              </figure>
+              <figure>
+                <figcaption>After</figcaption>
+                <img src="assets/project-one-perf-after.jpg" alt="Project One profiling: after" loading="lazy">
+              </figure>
+            </div>
+            <p>Placeholder: describe what the profiling images show, which tool you used (for example Unreal Insights or stat unit), what you measured, and the result.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How?</summary>
+          <div class="project-body">
+            <p>The system primarily works through a data table. The primary key is the static mesh of the foliage instance,
+              since the foliage asset isn't exposed to blueprints via line trace hit results.
+              On BeginPlay, the managing actor loops through the entire data table once and maps the static mesh to the corresponding row in the data table.
+              When the player interacts with a plant instance, the resulting search from that line trace is an O(1) map lookup.
+              From there, the logic simply reads from the relevant data table entries for that row.</p>
+            <img src="assets/DatabaseToMap.jpg" alt="Project One: how it works" loading="lazy">
+          </div>
+        </details>
+        <details>
+          <summary>Why?</summary>
+          <div class="project-body">
+            <p>I built the system to work off of the existing foliage mode in Unreal Engine because the foliage mode already has optimized mesh instancing and convenient instance placement.
+            Using a data table allows all settings for all plants to be accessed via a single file, so my non-programming collaborators can make changes or add new plants entirely with different functionality
+            than existing ones.</p>
+            <img src="assets/DifferentFoliage.jpg" alt="Project One: why it was built" loading="lazy">
+          </div>
+        </details>
+        <details>
+          <summary>What I learned:</summary>
+          <div class="project-body">
+            <p>During this project I learned a lot about Unreal's Foliage tool, data-driven programming, and the foliage actor->instancing hierarchy.
+              I also encountered obstacles such as the foliage asset not being accessible, requiring the mesh to be unique. If I were to re-factor or re-create the system again, I would likely
+            use the Material Instance as the primary key to the table instead of the mesh, so that reusing the same mesh for a different plant species would not require duplicating the mesh to keep the key unique between rows.</p>
+            <img src="assets/project-one-learned.jpg" alt="Project One: what I learned" loading="lazy">
+          </div>
+        </details>
+      </div>
+    </article>
 
     <!-- PROJECT 2 -->
-    <details>
-      <summary>
-        Multi-region master material with UV-less workflow
-        <span class="tagline">One-line summary of the project</span>
-      </summary>
-      <div class="project-body">
-        <iframe
-  src="https://www.youtube.com/embed/rYcSwpOX5E4"
-  title="Multi-region master material with UV-less workflow"
-  style="width:100%; aspect-ratio:16/9; border:0; border-radius:18px;"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowfullscreen
-  loading="lazy">
-</iframe>
-        <p>Describe the project here: what problem it solves, your role, and the result.</p>
-        <div class="gallery">
-          <img src="assets/project-two-1.jpg" alt="Project Two screenshot 1" loading="lazy">
-          <img src="assets/project-two-2.jpg" alt="Project Two screenshot 2" loading="lazy">
-        </div>
-
-        <div class="sub">
-          <details>
-            <summary>How?</summary>
-            <div class="project-body">
-              <p>Placeholder: explain how the material works, the key technical decisions, and the tools you used.</p>
-              <img src="assets/project-two-how.jpg" alt="Project Two: how it works" loading="lazy">
-            </div>
-          </details>
-          <details>
-            <summary>Why?</summary>
-            <div class="project-body">
-              <p>Placeholder: explain why you built it, the problem it solves, and the results it achieved.</p>
-              <img src="assets/project-two-why.jpg" alt="Project Two: why it was built" loading="lazy">
-            </div>
-          </details>
-          <details>
-            <summary>What I learned:</summary>
-            <div class="project-body">
-              <p>Placeholder: explain what you learned, what went wrong, and what you would do differently next time.</p>
-              <img src="assets/project-two-learned.jpg" alt="Project Two: what I learned" loading="lazy">
-            </div>
-          </details>
-        </div>
+    <article class="project">
+      <div class="project-head">
+        <h3>Multi-region master material with UV-less workflow</h3>
+        <p class="tagline">One-line summary of the project</p>
       </div>
-    </details>
+
+      <ul class="tags">
+        <li>Unreal Engine 5.8</li>
+        <li>Technical Art</li>
+        <li>Master Materials</li>
+        <li>Shader Graph</li>
+        <li>UV-Less Workflow</li>
+        <li>Artist Pipeline Tooling</li>
+      </ul>
+
+      <iframe
+        src="https://www.youtube.com/embed/rYcSwpOX5E4"
+        title="Multi-region master material with UV-less workflow"
+        style="width:100%; aspect-ratio:16/9; border:0; border-radius:18px;"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+
+      <p>Describe the project here: what problem it solves, your role, and the result.</p>
+
+      <div class="gallery">
+        <img src="assets/project-two-1.jpg" alt="Project Two screenshot 1" loading="lazy">
+        <img src="assets/project-two-2.jpg" alt="Project Two screenshot 2" loading="lazy">
+      </div>
+
+      <div class="sub">
+        <details>
+          <summary>Performance &amp; Profiling</summary>
+          <div class="project-body">
+            <div class="compare">
+              <figure>
+                <figcaption>Before</figcaption>
+                <img src="assets/project-two-perf-before.jpg" alt="Project Two profiling: before" loading="lazy">
+              </figure>
+              <figure>
+                <figcaption>After</figcaption>
+                <img src="assets/project-two-perf-after.jpg" alt="Project Two profiling: after" loading="lazy">
+              </figure>
+            </div>
+            <p>Placeholder: describe what the profiling images show, which tool you used (for example shader complexity view or GPU Visualizer), what you measured, and the result.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How?</summary>
+          <div class="project-body">
+            <p>Placeholder: explain how the material works, the key technical decisions, and the tools you used.</p>
+            <img src="assets/project-two-how.jpg" alt="Project Two: how it works" loading="lazy">
+          </div>
+        </details>
+        <details>
+          <summary>Why?</summary>
+          <div class="project-body">
+            <p>Placeholder: explain why you built it, the problem it solves, and the results it achieved.</p>
+            <img src="assets/project-two-why.jpg" alt="Project Two: why it was built" loading="lazy">
+          </div>
+        </details>
+        <details>
+          <summary>What I learned:</summary>
+          <div class="project-body">
+            <p>Placeholder: explain what you learned, what went wrong, and what you would do differently next time.</p>
+            <img src="assets/project-two-learned.jpg" alt="Project Two: what I learned" loading="lazy">
+          </div>
+        </details>
+      </div>
+    </article>
   </section>
 
   <section id="contact">
@@ -325,7 +396,7 @@ Dynamic Foliage Interaction: Workflow Showcase (Unreal Engine 5.8)"
 </main>
 
 <footer>
-  
+
 </footer>
 
 <!-- Full-screen image viewer with zoom -->
@@ -430,8 +501,8 @@ Dynamic Foliage Interaction: Workflow Showcase (Unreal Engine 5.8)"
     if (lastFocus) lastFocus.focus();
   }
 
-  // Thumbnails open the viewer
-  document.querySelectorAll('.project-body img').forEach(function (img) {
+  // Images inside project cards open the viewer
+  document.querySelectorAll('.project img').forEach(function (img) {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', 'Expand image: ' + img.alt);
