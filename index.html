@@ -29,6 +29,7 @@
     line-height: 1.7;
     text-align: left;
   }
+  body.lightbox-open { overflow: hidden; }
   main, header, footer {
     width: 100%;
     max-width: 820px;
@@ -56,7 +57,7 @@
     transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   }
   .btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn:focus-visible, summary:focus-visible, .project-body img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .btn-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.75rem; }
 
   h2 { font-size: 1.6rem; font-weight: 600; margin: 3rem 0 1.5rem; }
@@ -116,11 +117,41 @@
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; width: 100%; }
   .gallery img { aspect-ratio: 16 / 10; object-fit: cover; }
 
+  /* Clickable thumbnails */
+  .project-body img { cursor: zoom-in; transition: border-color 0.15s ease; }
+  .project-body img:hover { border-color: var(--accent); }
+
   /* Nested How? / Why? / What I learned dropdowns */
   .sub { width: 100%; display: flex; flex-direction: column; gap: 0.75rem; }
   .sub details { border-radius: 20px; margin-bottom: 0; background: rgba(0, 0, 0, 0.25); }
   .sub summary { padding: 0.9rem 1.25rem; font-size: 1rem; }
   .sub .project-body { padding: 0 1.25rem 1.5rem; }
+
+  /* Full-screen image viewer */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem 1rem;
+    background: rgba(5, 6, 10, 0.94);
+    cursor: zoom-out;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  #lightbox.open { opacity: 1; visibility: visible; }
+  #lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
+  #lightbox-close { position: fixed; top: 1rem; right: 1rem; }
 
   /* Contact */
   #contact p { color: var(--muted); margin-bottom: 1.5rem; }
@@ -268,6 +299,56 @@ Dynamic Foliage Interaction: Workflow Showcase (Unreal Engine 5.8)"
 <footer>
   
 </footer>
+
+<!-- Full-screen image viewer -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image" aria-hidden="true">
+  <button type="button" id="lightbox-close" class="btn">Close &#10005;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var full = document.getElementById('lightbox-img');
+  var closeBtn = document.getElementById('lightbox-close');
+  var lastFocus = null;
+
+  function openBox(img) {
+    lastFocus = img;
+    full.src = img.currentSrc || img.src;
+    full.alt = img.alt;
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+
+  function closeBox() {
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('.project-body img').forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Expand image: ' + img.alt);
+    img.addEventListener('click', function () { openBox(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBox(img);
+      }
+    });
+  });
+
+  box.addEventListener('click', closeBox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.classList.contains('open')) closeBox();
+  });
+})();
+</script>
 
 </body>
 </html>
